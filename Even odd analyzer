@@ -1,0 +1,29 @@
+def even_odd_analyze():
+    print("\n...........Even Odd Analyzer.........")
+    
+    user_input = input("Enter the Numbers and separate with commas:")
+    
+    even_numbers = []
+    odd_numbers = []
+    
+    try:
+        numbers_list = [int(x.strip()) for x in user_input.split(",")]
+        
+        for num in numbers_list:
+            if num % 2 ==0:
+                even_numbers.append(num)
+
+            else:
+                odd_numbers.append(num)
+                
+        even_str = ",".join(map(str, even_numbers))
+        odd_str = ",".join(map(str, odd_numbers))
+                
+        print(f"Separation of Even Numbers:{even_str}")
+        print(f"Separation of Odd Numbers:{odd_str}")
+            
+    except ValueError:
+        print("Given format is wrong,Numbers and commas only alowed(eg:8, 5 ,3 , 32, 48)")
+        
+if __name__ == "__main__":
+    even_odd_analyze()
